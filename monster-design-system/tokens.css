@@ -1,0 +1,70 @@
+/* Monster 3D — design tokens (v1.0)
+   Use: <link rel="stylesheet" href="tokens.css"> and then var(--toxic), var(--void) etc. */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  /* Colour */
+  --void: #050505;
+  --carbon: #0E0F10;
+  --graphite: #1A1C1E;
+  --steel: #2B3035;
+  --ash: #8B939B;
+  --bone: #F2F2EC;
+  --white: #FFFFFF;
+  --toxic: #B6FF00;
+  --toxic-hi: #D6FF6B;
+  --toxic-deep: #6FA800;
+  --ember: #FF3D1F;
+  --volt: #FFD60A;
+  --ice: #22D3EE;
+
+  /* Type families */
+  --font-display: "Barlow Condensed", Impact, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Radius */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+
+  /* Shadow / glow */
+  --glow-toxic: 0 0 24px rgba(182, 255, 0, 0.35);
+  --glow-ember: 0 0 24px rgba(255, 61, 31, 0.35);
+  --depth-1: 0 12px 32px rgba(0, 0, 0, 0.6);
+
+  /* Shape */
+  --slant: skewX(-12deg);
+  --cut: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-panel: 240ms;
+  --dur-reveal: 400ms;
+}
+
+/* Display headline helper */
+.mn-display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-panel: 0ms; --dur-reveal: 0ms; }
+}

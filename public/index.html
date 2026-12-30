@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monster 3D — canecas porta-lata impressas em 3D</title>
+  <meta name="description" content="Canecas porta-lata impressas em 3D para latas de 473 ml. Escolha o modelo e as cores.">
+  <link rel="stylesheet" href="/design-system/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/carrinho.css">
+  <script src="/pedido.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/carrinho.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca mn-display" href="#inicio">Monster <span>3D</span></a>
+    <nav aria-label="Principal">
+      <a href="#modelos">Modelos</a>
+      <a href="#como-pedir">Como pedir</a>
+      <a href="/conheca.html">Conheça</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div>
+        <p class="etiqueta">Canecas porta-lata · 473 ml</p>
+        <h1 class="mn-display">Sua lata<br>com pegada<br><span>monstra</span></h1>
+        <p class="chamada">Canecas com alça, impressas em 3D. Encaixe a lata e escolha as suas cores.</p>
+        <a class="botao" href="#modelos">Ver modelos</a>
+      </div>
+      <div class="hero-arte" id="hero-arte" aria-hidden="true"></div>
+    </section>
+
+    <div class="faixa" aria-hidden="true">
+      <p class="mn-display">Impresso em 3D <b>/</b> Latas de 473 ml <b>/</b> Você escolhe as cores</p>
+    </div>
+
+    <section id="modelos" class="secao">
+      <h2 class="mn-display">Modelos</h2>
+      <div class="grade" id="grade"></div>
+      <noscript><p>Ative o JavaScript para ver os modelos.</p></noscript>
+    </section>
+
+    <section id="como-pedir" class="secao">
+      <h2 class="mn-display">Como pedir</h2>
+      <ol class="passos">
+        <li><strong>Escolha</strong><span>O modelo, as cores e a quantidade.</span></li>
+        <li><strong>Preencha</strong><span>Clique em comprar, informe o endereço e veja o frete.</span></li>
+        <li><strong>Envie</strong><span>O pedido vai pronto para o WhatsApp. Lá você combina o pagamento e o prazo.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-chamada">
+      <div class="rodape-miolo">
+        <h2 class="mn-display">Sua próxima lata<br>merece uma garra</h2>
+        <a class="botao" href="#modelos">Escolher a minha</a>
+      </div>
+    </div>
+
+    <div class="rodape-miolo rodape-colunas">
+      <div>
+        <h3>Loja</h3>
+        <a href="#modelos">Modelos</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="/conheca.html">Conheça</a>
+        <a href="/admin.html">Área do vendedor</a>
+      </div>
+      <div>
+        <h3>Envio</h3>
+        <p>Frete calculado pelo CEP.</p>
+        <p>O prazo de entrega conta a partir do envio.</p>
+      </div>
+      <div>
+        <h3>Pedido</h3>
+        <p>Você monta aqui e finaliza pelo WhatsApp.</p>
+      </div>
+    </div>
+
+    <p class="rodape-marca mn-display" aria-hidden="true">Monster <span>3D</span></p>
+    <p class="rodape-miolo rodape-legal">Monster 3D · Canecas porta-lata feitas em impressora 3D. Produto independente, sem vínculo com a Monster Energy. A lata não acompanha.</p>
+  </footer>
+
+  <dialog id="pedido" class="pedido" aria-labelledby="titulo-pedido">
+    <form class="card">
+      <div class="linha">
+        <h2 class="mn-display" id="titulo-pedido">Finalizar pedido</h2>
+        <button class="link" type="button" id="fechar">Fechar</button>
+      </div>
+      <p id="resumo-item"></p>
+
+      <label class="campo">Nome completo<input name="nome" autocomplete="name" required pattern=".*\S.*"></label>
+      <label class="campo">E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label class="campo">Telefone com DDD<input name="telefone" type="tel" autocomplete="tel-national" required pattern="[0-9 \(\)\+\-]{10,20}" title="DDD e número, ex.: (11) 90000-0000"></label>
+
+      <div class="dupla">
+        <label class="campo">CEP<input name="cep" autocomplete="postal-code" inputmode="numeric" required pattern="[0-9]{5}-?[0-9]{3}" title="8 números, ex.: 00000-000"></label>
+        <label class="campo">Estado<select name="estado" autocomplete="address-level1" required><option value="">Escolha</option></select></label>
+      </div>
+      <p class="ajuda" id="cep-status" role="status"></p>
+      <label class="campo">Cidade<input name="cidade" autocomplete="address-level2" required pattern=".*\S.*"></label>
+      <label class="campo">Bairro<input name="bairro" required pattern=".*\S.*"></label>
+      <label class="campo">Rua<input name="rua" autocomplete="address-line1" required pattern=".*\S.*"></label>
+      <div class="dupla">
+        <label class="campo">Número<input name="numero" required pattern=".*\S.*"></label>
+        <label class="campo">Complemento (opcional)<input name="complemento" autocomplete="address-line2"></label>
+      </div>
+
+      <fieldset id="fretes" class="fretes" hidden>
+        <legend>Escolha o envio</legend>
+        <div></div>
+      </fieldset>
+
+      <dl class="resumo" aria-live="polite">
+        <dt>Produtos</dt><dd id="resumo-subtotal"></dd>
+        <dt>Frete</dt><dd id="resumo-frete"></dd>
+        <dt>Total</dt><dd id="resumo-total"></dd>
+      </dl>
+
+      <div id="previa" role="status" hidden>
+        <p class="erro">O WhatsApp da loja ainda não foi configurado. O pedido ficaria assim:</p>
+        <pre></pre>
+      </div>
+      <button class="botao" type="submit">Finalizar pedido</button>
+    </form>
+  </dialog>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* Página de apresentação */
+.conheca nav { align-items: center; flex-wrap: wrap; }
+.conheca nav .conheca-loja {
+  padding: var(--space-2) var(--space-4);
+  background: var(--toxic);
+  color: var(--void);
+  clip-path: var(--cut);
+}
+.conheca nav .conheca-loja:hover { background: var(--toxic-hi); color: var(--void); }
+.conheca nav .conheca-loja:focus-visible { outline: 3px solid var(--void); outline-offset: -5px; }
+
+.conheca .secao > .etiqueta { margin-bottom: var(--space-3); }
+.conheca-hero h1 { font-size: clamp(3.25rem, 8vw, 6.5rem); }
+.conheca-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+.conheca-secundario { font-weight: 600; text-transform: uppercase; font-size: 0.875rem; }
+.conheca-secundario:hover { color: var(--toxic); }
+
+.conheca-palco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  background:
+    radial-gradient(circle at 50% 55%, rgb(182 255 0 / 0.18), transparent 65%),
+    var(--carbon);
+  border: 1px solid var(--steel);
+  clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px);
+}
+.conheca-selo {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  padding: var(--space-2) var(--space-3);
+  background: var(--volt);
+  color: var(--void);
+  font: 600 0.875rem var(--font-mono);
+  transform: rotate(6deg);
+}
+.conheca-arte svg { display: block; width: 100%; height: 100%; }
+.conheca-arte-grande { width: min(340px, 100%); }
+.conheca-palco .conheca-arte-grande { filter: drop-shadow(var(--glow-toxic)); }
+
+.conheca-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+.conheca-texto { color: var(--ash); font-size: 1.125rem; max-width: 52ch; }
+.conheca-texto p + p { margin-top: var(--space-4); }
+.conheca-texto p:first-child { color: var(--bone); }
+
+.conheca-uso { list-style: none; margin: 0; padding: 0; counter-reset: uso; }
+.conheca-uso li {
+  counter-increment: uso;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  column-gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--steel);
+}
+.conheca-uso li::before {
+  content: "0" counter(uso);
+  grid-row: span 2;
+  font: italic 900 2.5rem/1 var(--font-display);
+  color: var(--toxic);
+}
+.conheca-uso strong, .conheca-lugares strong {
+  display: block;
+  font: italic 800 1.75rem/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+.conheca-uso span, .conheca-lugares span { color: var(--ash); }
+
+.conheca-destaques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-6);
+}
+.conheca-destaques article {
+  padding: var(--space-6);
+  background: var(--graphite);
+  border-top: 4px solid var(--toxic);
+}
+.conheca-numero {
+  display: block;
+  font: italic 900 4.5rem/1 var(--font-display);
+  color: var(--toxic);
+}
+.conheca-destaques h3 { font-size: 1.75rem; margin-block: var(--space-2) var(--space-3); }
+.conheca-destaques p { color: var(--ash); }
+
+.conheca-modelo .conheca-arte { height: 260px; }
+.conheca-modelo { transition: border-color var(--dur-fast) var(--ease); }
+.conheca-modelo:hover { border-color: var(--toxic); }
+.conheca-nota { margin-top: var(--space-4); }
+
+.conheca-cores {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-12);
+  align-items: center;
+  padding: var(--space-12);
+  background: var(--carbon);
+  border: 1px solid var(--steel);
+}
+.conheca-cores .conheca-arte-grande { justify-self: center; }
+.conheca-cores form { display: flex; flex-direction: column; gap: var(--space-6); }
+.conheca-cores h2 { margin: 0; }
+.conheca-cores .etiqueta { margin-bottom: calc(-1 * var(--space-3)); }
+.conheca-opcoes { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.conheca-opcoes label { position: relative; cursor: pointer; }
+.conheca-opcoes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; cursor: pointer; }
+.conheca-opcoes span {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--steel);
+  background: var(--graphite);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+.conheca-opcoes input:checked + span { background: var(--toxic); border-color: var(--toxic); color: var(--void); }
+.conheca-opcoes input:focus-visible + span { outline: 2px solid var(--toxic-hi); outline-offset: 3px; }
+.conheca-combinacao { font: 600 0.875rem var(--font-mono); color: var(--toxic); }
+
+.conheca-lugares {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.conheca-lugares li { padding-left: var(--space-4); border-left: 4px solid var(--toxic); }
+.conheca-lugares strong { margin-bottom: var(--space-2); }
+
+.conheca .rodape-marca { margin-top: var(--space-12); }
+
+@media (max-width: 720px) {
+  .conheca nav { gap: var(--space-3); }
+  .conheca-dupla, .conheca-cores { grid-template-columns: 1fr; gap: var(--space-8); }
+  .conheca-cores { padding: var(--space-6); }
+  .conheca-cores .conheca-arte-grande { width: min(220px, 100%); }
+  .conheca-palco .conheca-arte-grande { width: min(260px, 100%); }
+}
