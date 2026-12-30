@@ -1,13 +1,8 @@
+import './env.js'; // primeiro, para as configurações valerem nos outros imports
 import { NestFactory } from '@nestjs/core';
-import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module.js';
 import { setupStaticFiles } from './app.setup.js';
-
-// Configurações locais, como o token do frete (o arquivo .env é opcional)
-const env = fileURLToPath(new URL('../.env', import.meta.url));
-if (existsSync(env)) process.loadEnvFile(env);
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);

@@ -135,4 +135,12 @@ sair.addEventListener('click', async () => {
   mostrar(false);
 });
 
-api('/api/eu').then(abrirPainel, () => mostrar(false));
+// Com o banco desligado, o servidor não tem login e responde 404
+fetch('/api/eu').then(
+  (resposta) => {
+    if (resposta.status === 404) document.getElementById('desligada').hidden = false;
+    else if (resposta.ok) abrirPainel();
+    else mostrar(false);
+  },
+  () => mostrar(false),
+);

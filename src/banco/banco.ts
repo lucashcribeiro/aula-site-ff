@@ -15,6 +15,32 @@ export const pastaDados = () => process.env.DATA_DIR ?? pastaPadrao();
 
 export const pastaFotos = () => join(pastaDados(), 'fotos');
 
+// Os modelos da loja quando o banco está desligado, e o cadastro inicial quando ligado
+export const MODELOS = [
+  {
+    nome: 'Clássica',
+    descricao:
+      'Alça com apoio para os dedos e aros coloridos no topo e na base.',
+    desenho: 'classica',
+    corpo: 'preto',
+    detalhe: 'toxic',
+  },
+  {
+    nome: 'Garra',
+    descricao: 'Uma mão de monstro agarrando a sua lata.',
+    desenho: 'garra',
+    corpo: 'preto',
+    detalhe: 'toxic',
+  },
+  {
+    nome: 'Tática',
+    descricao: 'Visual robusto, com frisos, parafusos e alça reta.',
+    desenho: 'tatica',
+    corpo: 'ember',
+    detalhe: 'preto',
+  },
+];
+
 export function abrirBanco(): DatabaseSync {
   mkdirSync(pastaFotos(), { recursive: true });
   const db = new DatabaseSync(join(pastaDados(), 'loja.db'));
@@ -58,25 +84,7 @@ function criarProdutos(db: DatabaseSync) {
   const inserir = db.prepare(
     'INSERT INTO produtos (nome, descricao, desenho, cor_corpo, cor_detalhe) VALUES (?, ?, ?, ?, ?)',
   );
-  inserir.run(
-    'Clássica',
-    'Alça com apoio para os dedos e aros coloridos no topo e na base.',
-    'classica',
-    'preto',
-    'toxic',
-  );
-  inserir.run(
-    'Garra',
-    'Uma mão de monstro agarrando a sua lata.',
-    'garra',
-    'preto',
-    'toxic',
-  );
-  inserir.run(
-    'Tática',
-    'Visual robusto, com frisos, parafusos e alça reta.',
-    'tatica',
-    'ember',
-    'preto',
-  );
+  for (const m of MODELOS) {
+    inserir.run(m.nome, m.descricao, m.desenho, m.corpo, m.detalhe);
+  }
 }

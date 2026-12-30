@@ -17,6 +17,8 @@ Depois, abra http://localhost:3000.
 
 ## Loja e cadastro de produtos
 
+O cadastro e o login só funcionam com o banco ligado (veja "Banco de dados", no fim).
+
 Antes do primeiro acesso, crie o seu usuário:
 
 ```bash
@@ -43,9 +45,11 @@ npm test
 npm run test:e2e
 ```
 
-## Publicação na Vercel
+## Banco de dados (desligado)
 
-Na Vercel a loja sobe com os três modelos iniciais. O disco de lá não guarda arquivos:
-produtos cadastrados, fotos e usuários não se mantêm, então a área do vendedor só funciona
-no computador. Para funcionar online é preciso um banco hospedado e um armazenamento de fotos.
+A loja mostra os três modelos fixos, sem login nem cadastro, aqui e na Vercel. A área do
+vendedor avisa que está desligada. Nada foi apagado: para religar no computador, coloque
+`BANCO_DE_DADOS=ligado` no `.env` e reinicie o servidor.
 
+Na Vercel o disco não guarda arquivos: para usar o cadastro online é preciso antes um banco
+hospedado e um armazenamento de fotos.
