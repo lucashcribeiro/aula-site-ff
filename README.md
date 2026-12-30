@@ -53,3 +53,11 @@ vendedor avisa que está desligada. Nada foi apagado: para religar no computador
 
 Na Vercel o disco não guarda arquivos: para usar o cadastro online é preciso antes um banco
 hospedado e um armazenamento de fotos.
+
+## Identidade visual da Monsters 3D
+
+- [Loja](http://localhost:3000/) e [história e simulador de cores](http://localhost:3000/conheca.html)
+- [Guia da marca](http://localhost:3000/design-system/) com as versões vetoriais do logotipo, cores, fontes locais, componentes e imagens
+- As variáveis de estilo ficam em `monster-design-system/tokens.css`. Os arquivos de fonte e suas licenças estão em `monster-design-system/fonts/`.
+- Os renders em `public/img/` são ilustrativos. As máscaras para visualizar o filamento em `public/cores.js` dependem do enquadramento de cada modelo. Fotos próprias cadastradas na loja são mostradas sem alteração de cor.
+- Verifique os modelos e a aparência das peças com os protótipos físicos antes de publicar. Enquanto o WhatsApp estiver vazio, a finalização só mostra uma prévia do pedido.

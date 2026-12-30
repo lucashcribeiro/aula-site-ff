@@ -1,133 +1,320 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monster 3D — canecas porta-lata impressas em 3D</title>
-  <meta name="description" content="Canecas porta-lata impressas em 3D para latas de 473 ml. Escolha o modelo e as cores.">
-  <link rel="stylesheet" href="/design-system/tokens.css">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/carrinho.css">
-  <script src="/pedido.js" defer></script>
-  <script src="/app.js" defer></script>
-  <script src="/carrinho.js" defer></script>
-</head>
-<body>
-  <header class="topo">
-    <a class="marca mn-display" href="#inicio">Monster <span>3D</span></a>
-    <nav aria-label="Principal">
-      <a href="#modelos">Modelos</a>
-      <a href="#como-pedir">Como pedir</a>
-      <a href="/conheca.html">Conheça</a>
-    </nav>
-  </header>
-
-  <main id="inicio">
-    <section class="hero">
-      <div>
-        <p class="etiqueta">Canecas porta-lata · 473 ml</p>
-        <h1 class="mn-display">Sua lata<br>com pegada<br><span>monstra</span></h1>
-        <p class="chamada">Canecas com alça, impressas em 3D. Encaixe a lata e escolha as suas cores.</p>
-        <a class="botao" href="#modelos">Ver modelos</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monsters 3D — Porta-latas para lata de 473 ml</title>
+    <meta
+      name="description"
+      content="Suportes impressos em 3D, no formato de caneca vazada com alça. Encaixe a lata de 473 ml e segure pela alça. A bebida continua na lata."
+    />
+    <link rel="icon" href="/design-system/simbolo.svg" />
+    <link rel="preload" as="font" href="/design-system/fonts/anton.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/design-system/tokens.css" />
+    <link rel="stylesheet" href="/marca.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/carrinho.css" />
+    <script src="/pedido.js" defer></script>
+    <script src="/cores.js" defer></script>
+    <script src="/app.js" defer></script>
+    <script src="/carrinho.js" defer></script>
+  </head>
+  <body id="inicio">
+    <header class="topo">
+      <div class="wrap">
+        <a class="marca" href="/"><img src="/design-system/monsters-3d.svg" alt="Monsters 3D" /></a>
+        <nav id="nav" aria-label="Principal">
+          <a href="#inicio" aria-current="location">Início</a>
+          <a href="#modelos">Modelos</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="/conheca.html">Sobre nós</a>
+          <a href="#duvidas">Dúvidas</a>
+        </nav>
+        <div class="util">
+          <button class="icon" aria-label="Buscar modelos" data-open="busca"><svg><use href="/icons.svg#search" /></svg></button>
+          <button class="icon menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg><use href="/icons.svg#menu" /></svg></button>
+        </div>
       </div>
-      <div class="hero-arte" id="hero-arte" aria-hidden="true"></div>
-    </section>
+    </header>
 
-    <div class="faixa" aria-hidden="true">
-      <p class="mn-display">Impresso em 3D <b>/</b> Latas de 473 ml <b>/</b> Você escolhe as cores</p>
-    </div>
+    <main>
+      <section class="hero" aria-label="Porta-lata em destaque">
+        <div class="wrap">
+          <div class="intro">
+            <p class="etiqueta">Porta-latas impressos em 3D</p>
+            <h1 class="mn-display inclinado">Sua lata,<br />seu <span class="pincel">estilo.</span></h1>
+            <p class="chamada">
+              Encaixe sua lata de Monster de 473 ml em um suporte com alça, feito em 3D nas cores que você
+              escolher.
+            </p>
+            <div class="acoes">
+              <a class="botao" href="#modelos">Ver modelos <svg><use href="/icons.svg#arrow" /></svg></a>
+              <button class="play" data-open="demo">
+                <span><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor" /></svg></span>Como funciona
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-arte">
+          <img
+            id="destaque"
+            src="/img/campaign.webp"
+            fetchpriority="high"
+            alt="Porta-lata Clássica com alça e lata de 473 ml encaixada"
+          />
+          <p class="anotacao" aria-hidden="true">
+            473 ml<br /><svg viewBox="0 0 96 40"><path d="M4 6c18 22 48 30 82 18M72 14l14 10-16 8" /></svg>
+          </p>
+          <div class="slides">
+            <span class="contador" aria-live="polite"><b>01</b><i></i>03</span>
+            <button class="icon prev" aria-label="Modelo anterior"><svg><use href="/icons.svg#arrow" /></svg></button>
+            <button class="icon next" aria-label="Próximo modelo"><svg><use href="/icons.svg#arrow" /></svg></button>
+          </div>
+        </div>
+      </section>
 
-    <section id="modelos" class="secao">
-      <h2 class="mn-display">Modelos</h2>
-      <div class="grade" id="grade"></div>
-      <noscript><p>Ative o JavaScript para ver os modelos.</p></noscript>
-    </section>
-
-    <section id="como-pedir" class="secao">
-      <h2 class="mn-display">Como pedir</h2>
-      <ol class="passos">
-        <li><strong>Escolha</strong><span>O modelo, as cores e a quantidade.</span></li>
-        <li><strong>Preencha</strong><span>Clique em comprar, informe o endereço e veja o frete.</span></li>
-        <li><strong>Envie</strong><span>O pedido vai pronto para o WhatsApp. Lá você combina o pagamento e o prazo.</span></li>
-      </ol>
-    </section>
-  </main>
-
-  <footer class="rodape">
-    <div class="rodape-chamada">
-      <div class="rodape-miolo">
-        <h2 class="mn-display">Sua próxima lata<br>merece uma garra</h2>
-        <a class="botao" href="#modelos">Escolher a minha</a>
-      </div>
-    </div>
-
-    <div class="rodape-miolo rodape-colunas">
-      <div>
-        <h3>Loja</h3>
-        <a href="#modelos">Modelos</a>
-        <a href="#como-pedir">Como pedir</a>
-        <a href="/conheca.html">Conheça</a>
-        <a href="/admin.html">Área do vendedor</a>
-      </div>
-      <div>
-        <h3>Envio</h3>
-        <p>Frete calculado pelo CEP.</p>
-        <p>O prazo de entrega conta a partir do envio.</p>
-      </div>
-      <div>
-        <h3>Pedido</h3>
-        <p>Você monta aqui e finaliza pelo WhatsApp.</p>
-      </div>
-    </div>
-
-    <p class="rodape-marca mn-display" aria-hidden="true">Monster <span>3D</span></p>
-    <p class="rodape-miolo rodape-legal">Monster 3D · Canecas porta-lata feitas em impressora 3D. Produto independente, sem vínculo com a Monster Energy. A lata não acompanha.</p>
-  </footer>
-
-  <dialog id="pedido" class="pedido" aria-labelledby="titulo-pedido">
-    <form class="card">
-      <div class="linha">
-        <h2 class="mn-display" id="titulo-pedido">Finalizar pedido</h2>
-        <button class="link" type="button" id="fechar">Fechar</button>
-      </div>
-      <p id="resumo-item"></p>
-
-      <label class="campo">Nome completo<input name="nome" autocomplete="name" required pattern=".*\S.*"></label>
-      <label class="campo">E-mail<input name="email" type="email" autocomplete="email" required></label>
-      <label class="campo">Telefone com DDD<input name="telefone" type="tel" autocomplete="tel-national" required pattern="[0-9 \(\)\+\-]{10,20}" title="DDD e número, ex.: (11) 90000-0000"></label>
-
-      <div class="dupla">
-        <label class="campo">CEP<input name="cep" autocomplete="postal-code" inputmode="numeric" required pattern="[0-9]{5}-?[0-9]{3}" title="8 números, ex.: 00000-000"></label>
-        <label class="campo">Estado<select name="estado" autocomplete="address-level1" required><option value="">Escolha</option></select></label>
-      </div>
-      <p class="ajuda" id="cep-status" role="status"></p>
-      <label class="campo">Cidade<input name="cidade" autocomplete="address-level2" required pattern=".*\S.*"></label>
-      <label class="campo">Bairro<input name="bairro" required pattern=".*\S.*"></label>
-      <label class="campo">Rua<input name="rua" autocomplete="address-line1" required pattern=".*\S.*"></label>
-      <div class="dupla">
-        <label class="campo">Número<input name="numero" required pattern=".*\S.*"></label>
-        <label class="campo">Complemento (opcional)<input name="complemento" autocomplete="address-line2"></label>
+      <div class="faixa">
+        <ul class="wrap">
+          <li><svg><use href="/icons.svg#layers" /></svg>Impressão 3D</li>
+          <li><svg><use href="/icons.svg#can" /></svg>Para latas de 473 ml</li>
+          <li><svg><use href="/icons.svg#colors" /></svg>Cores personalizáveis</li>
+          <li><svg><use href="/icons.svg#truck" /></svg>Envio para todo o Brasil</li>
+        </ul>
       </div>
 
-      <fieldset id="fretes" class="fretes" hidden>
-        <legend>Escolha o envio</legend>
-        <div></div>
-      </fieldset>
+      <section id="modelos" class="wrap secao">
+        <div class="linha">
+          <h2 class="mn-display riscos">Nossos modelos</h2>
+          <div id="paginas" hidden>
+            <span class="ajuda" aria-live="polite"></span>
+            <button class="icon prev" aria-label="Página anterior"><svg><use href="/icons.svg#arrow" /></svg></button>
+            <button class="icon next" aria-label="Próxima página"><svg><use href="/icons.svg#arrow" /></svg></button>
+          </div>
+        </div>
+        <div id="grade" aria-live="polite"><noscript>Ative o JavaScript para ver os produtos.</noscript></div>
+        <p class="ajuda">Imagens ilustrativas. A lata de bebida não acompanha o suporte.</p>
+      </section>
 
-      <dl class="resumo" aria-live="polite">
-        <dt>Produtos</dt><dd id="resumo-subtotal"></dd>
-        <dt>Frete</dt><dd id="resumo-frete"></dd>
-        <dt>Total</dt><dd id="resumo-total"></dd>
-      </dl>
+      <section id="como-funciona" class="escuro">
+        <div class="wrap secao split">
+          <img src="/img/encaixe.webp" alt="Porta-lata vazio ao lado de uma lata de 473 ml" loading="lazy" />
+          <div>
+            <p class="etiqueta">Como funciona</p>
+            <h2 class="mn-display">Encaixou.<br />Virou caneca.</h2>
+            <ol class="passos">
+              <li>
+                <strong>Encaixe a lata</strong
+                ><span>Coloque a lata de 473 ml por cima, até ela se apoiar na base do suporte.</span>
+              </li>
+              <li>
+                <strong>Segure pela alça</strong
+                ><span>O topo fica livre para você abrir a lata e beber direto dela. O líquido fica dentro da lata.</span>
+              </li>
+              <li>
+                <strong>Troque quando quiser</strong
+                ><span>Acabou? Puxe a lata vazia para cima e guarde o porta-lata para a próxima.</span>
+              </li>
+            </ol>
+            <a href="#modelos" class="botao lima">Escolher modelo <svg><use href="/icons.svg#arrow" /></svg></a>
+          </div>
+        </div>
+      </section>
 
-      <div id="previa" role="status" hidden>
-        <p class="erro">O WhatsApp da loja ainda não foi configurado. O pedido ficaria assim:</p>
-        <pre></pre>
+      <section class="wrap secao split historia">
+        <div>
+          <p class="etiqueta">Monsters 3D</p>
+          <h2 class="mn-display">Feito camada<br />por camada.</h2>
+          <p>
+            Da curva da alça até o último aro, cada detalhe ganha forma na impressora 3D. As linhas fininhas
+            que você vê na superfície são a marca de cada camada de filamento.
+          </p>
+          <a class="botao" href="/conheca.html">Sobre nós <svg><use href="/icons.svg#arrow" /></svg></a>
+        </div>
+        <img loading="lazy" src="/img/impressao.webp" alt="Impressora 3D formando o aro verde do suporte" />
+      </section>
+
+      <section id="duvidas" class="wrap secao split">
+        <div>
+          <p class="etiqueta">Dúvidas frequentes</p>
+          <h2 class="mn-display">Antes de<br />pedir.</h2>
+        </div>
+        <div>
+          <details>
+            <summary>O porta-lata serve para qual tamanho?</summary>
+            <p>
+              Para a lata de 473 ml, o formato comum da Monster no Brasil. Outras embalagens podem ter
+              diâmetro diferente, mesmo com o mesmo volume. A lata não acompanha o suporte.
+            </p>
+          </details>
+          <details>
+            <summary>Posso colocar a bebida direto no suporte?</summary>
+            <p>Não. A peça é um porta-lata vazado: a bebida fica na lata.</p>
+          </details>
+          <details>
+            <summary>Quais partes posso personalizar?</summary>
+            <p>
+              Escolha uma cor para o corpo e outra para os detalhes. O tom do filamento pode variar em relação
+              à tela.
+            </p>
+          </details>
+          <details id="como-pedir">
+            <summary>Como faço o pedido e o pagamento?</summary>
+            <p>
+              Escolha um modelo, as cores e a quantidade. Adicione ao carrinho e preencha os dados de entrega.
+              Ao finalizar, envie o resumo pelo WhatsApp para combinar o valor dos itens sob consulta, o
+              pagamento e o prazo de produção.
+            </p>
+          </details>
+          <details>
+            <summary>Como vejo o frete e o prazo de entrega?</summary>
+            <p>
+              Informe o CEP e o estado na finalização para ver as opções de envio. Quando a cotação por CEP
+              estiver indisponível, usamos o valor da sua região. O prazo de transporte começa após o envio.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="linha">
+          <a href="#inicio" class="marca"><img src="/design-system/monsters-3d-negativo.svg" alt="Monsters 3D" /></a>
+          <a href="#modelos">Modelos</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="/conheca.html">Sobre nós</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a class="icon voltar" href="#inicio" aria-label="Voltar ao topo"><svg><use href="/icons.svg#arrow" /></svg></a>
+        </div>
+        <div class="legal">
+          <p>© Monsters 3D · Produto independente, sem vínculo com a Monster Energy.</p>
+          <a href="/design-system/">Guia da marca</a>
+          <a href="/admin.html">Área do vendedor</a>
+        </div>
       </div>
-      <button class="botao" type="submit">Finalizar pedido</button>
-    </form>
-  </dialog>
+    </footer>
 
-  <p class="aviso" id="aviso" role="status" hidden></p>
-</body>
+    <dialog id="busca" aria-label="Buscar modelos">
+      <div class="card">
+        <div class="linha">
+          <h2 class="mn-display">Buscar modelos</h2>
+          <button class="icon" data-close aria-label="Fechar">
+            <svg><use href="/icons.svg#close" /></svg>
+          </button>
+        </div>
+        <label class="campo"
+          >Nome ou descrição<input type="search" placeholder="Ex. Clássica" autofocus
+        /></label>
+        <div id="resultados" aria-live="polite"></div>
+      </div>
+    </dialog>
+    <dialog id="demo" aria-labelledby="demo-titulo">
+      <button class="icon fechar" data-close aria-label="Fechar">
+        <svg><use href="/icons.svg#close" /></svg>
+      </button>
+      <img src="/img/encaixe.webp" alt="Suporte vazio e lata" loading="lazy" />
+      <div class="card">
+        <p class="etiqueta">Como funciona</p>
+        <h2 class="mn-display" id="demo-titulo">Encaixe a lata</h2>
+        <p id="instrucao"></p>
+        <button class="botao" id="avancar"></button>
+      </div>
+    </dialog>
+    <dialog id="personalizar" aria-labelledby="nome-produto">
+      <button class="icon fechar" data-close aria-label="Fechar">
+        <svg><use href="/icons.svg#close" /></svg>
+      </button>
+      <div class="config">
+        <div class="produto-arte">
+          <img alt="" src="/img/classica.webp" /><small>Imagem ilustrativa · Lata não inclusa</small>
+        </div>
+        <form class="card">
+          <p class="etiqueta">Porta-lata de 473 ml</p>
+          <h2 class="mn-display" id="nome-produto"></h2>
+          <p id="descricao"></p>
+          <div id="paletas"></div>
+          <div class="linha">
+            <label class="campo"
+              >Quantidade<input type="number" name="quantidade" value="1" min="1" max="99" required
+            /></label>
+            <span class="preco"></span>
+          </div>
+          <button class="botao" type="submit">
+            Adicionar ao carrinho <svg><use href="/icons.svg#bag" /></svg>
+          </button>
+          <button class="link" type="button" data-comprar>Comprar agora</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="pedido" class="pedido" aria-labelledby="titulo-pedido">
+      <form class="card">
+        <div class="linha">
+          <h2 class="mn-display" id="titulo-pedido">Finalizar pedido</h2>
+          <button class="link" type="button" id="fechar">Fechar</button>
+        </div>
+        <p id="resumo-item"></p>
+        <label class="campo"
+          >Nome completo<input name="nome" autocomplete="name" required pattern=".*\S.*"
+        /></label>
+        <label class="campo">E-mail<input name="email" type="email" autocomplete="email" required /></label>
+        <label class="campo"
+          >Telefone com DDD<input
+            name="telefone"
+            type="tel"
+            autocomplete="tel-national"
+            required
+            pattern="[0-9 \(\)\+\-]{10,20}"
+            title="DDD e número, ex.: (11) 90000-0000"
+        /></label>
+        <div class="dupla">
+          <label class="campo"
+            >CEP<input
+              name="cep"
+              autocomplete="postal-code"
+              inputmode="numeric"
+              required
+              pattern="[0-9]{5}-?[0-9]{3}"
+              title="8 números, ex.: 00000-000"
+          /></label>
+          <label class="campo"
+            >Estado<select name="estado" autocomplete="address-level1" required>
+              <option value="">Escolha</option>
+            </select></label
+          >
+        </div>
+        <p class="ajuda" id="cep-status" role="status"></p>
+        <label class="campo"
+          >Cidade<input name="cidade" autocomplete="address-level2" required pattern=".*\S.*"
+        /></label>
+        <label class="campo">Bairro<input name="bairro" required pattern=".*\S.*" /></label>
+        <label class="campo"
+          >Rua<input name="rua" autocomplete="address-line1" required pattern=".*\S.*"
+        /></label>
+        <div class="dupla">
+          <label class="campo">Número<input name="numero" required pattern=".*\S.*" /></label>
+          <label class="campo"
+            >Complemento (opcional)<input name="complemento" autocomplete="address-line2"
+          /></label>
+        </div>
+        <fieldset id="fretes" class="fretes" hidden>
+          <legend>Escolha o envio</legend>
+          <div></div>
+        </fieldset>
+        <dl class="resumo" aria-live="polite">
+          <dt>Produtos</dt>
+          <dd id="resumo-subtotal"></dd>
+          <dt>Frete</dt>
+          <dd id="resumo-frete"></dd>
+          <dt>Total</dt>
+          <dd id="resumo-total"></dd>
+        </dl>
+        <div id="previa" role="status" hidden>
+          <p class="erro">O WhatsApp da loja ainda não foi configurado. O pedido ficaria assim:</p>
+          <pre></pre>
+        </div>
+        <button class="botao" type="submit">Finalizar pedido</button>
+      </form>
+    </dialog>
+    <p class="aviso" id="aviso" role="status" hidden></p>
+  </body>
 </html>

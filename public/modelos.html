@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modelos — Monsters 3D</title>
+    <meta
+      name="description"
+      content="Catálogo de porta-latas vazados da Monsters 3D. Escolha o modelo, as cores e a quantidade."
+    />
+    <link rel="icon" href="/design-system/simbolo.svg" />
+    <link rel="stylesheet" href="/design-system/tokens.css" />
+    <link rel="stylesheet" href="/marca.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/carrinho.css" />
+    <script src="/pedido.js" defer></script>
+    <script src="/cores.js" defer></script>
+    <script src="/app.js" defer></script>
+    <script src="/carrinho.js" defer></script>
+  </head>
+  <body data-por-pagina="2">
+    <header class="topo">
+      <div class="wrap">
+        <a class="marca" href="/" aria-label="Monsters 3D, início"><img src="/design-system/monsters-3d.svg" alt="Monsters 3D" /></a>
+        <nav id="nav" aria-label="Principal">
+          <a href="/">Início</a>
+          <a href="/modelos.html" aria-current="page">Modelos</a>
+          <a href="/#como-funciona">Como funciona</a>
+          <a href="/conheca.html">Sobre nós</a>
+          <a href="/#duvidas">Dúvidas</a>
+        </nav>
+        <div class="util">
+          <button class="icon" aria-label="Buscar modelos" data-open="busca">
+            <svg><use href="/icons.svg#search" /></svg>
+          </button>
+          <button class="icon menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+            <svg><use href="/icons.svg#menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="wrap pagina-capa">
+        <p class="etiqueta">Catálogo</p>
+        <h1 class="mn-display">Escolha o porta-lata.</h1>
+        <p class="texto">
+          Todos os modelos são suportes vazados com alça para lata de 473 ml. A lata não acompanha. Use a
+          paginação para percorrer o catálogo.
+        </p>
+      </section>
+      <section id="modelos" class="wrap secao" style="padding-top: 12px">
+        <div class="linha">
+          <h2 class="mn-display">Modelos</h2>
+          <div id="paginas" hidden>
+            <span class="ajuda" aria-live="polite"></span>
+            <div class="paginacao-numeros" id="numeros"></div>
+            <button class="icon prev" aria-label="Página anterior">
+              <svg><use href="/icons.svg#arrow" /></svg>
+            </button>
+            <button class="icon next" aria-label="Próxima página">
+              <svg><use href="/icons.svg#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="grade" aria-live="polite"><noscript>Ative o JavaScript para ver os produtos.</noscript></div>
+        <p class="ajuda">Imagens ilustrativas. A lata de bebida não acompanha o suporte.</p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="linha">
+          <a href="/" class="marca"><img src="/design-system/monsters-3d-negativo.svg" alt="Monsters 3D" /></a>
+          <a href="/">Início</a>
+          <a href="/conheca.html">Sobre nós</a>
+          <a href="/#duvidas">Dúvidas</a>
+        </div>
+        <div class="legal">
+          <p>© Monsters 3D · Produto independente, sem vínculo com a Monster Energy.</p>
+          <a href="/design-system/">Guia da marca</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="busca" aria-label="Buscar modelos">
+      <div class="card">
+        <div class="linha">
+          <h2 class="mn-display">Buscar modelos</h2>
+          <button class="icon" data-close aria-label="Fechar">
+            <svg><use href="/icons.svg#close" /></svg>
+          </button>
+        </div>
+        <label class="campo"
+          >Nome ou descrição<input type="search" placeholder="Ex. Clássica" autofocus
+        /></label>
+        <div id="resultados" aria-live="polite"></div>
+      </div>
+    </dialog>
+    <dialog id="personalizar" aria-labelledby="nome-produto">
+      <button class="icon fechar" data-close aria-label="Fechar">
+        <svg><use href="/icons.svg#close" /></svg>
+      </button>
+      <div class="config">
+        <div class="produto-arte">
+          <img alt="" src="/img/classica.webp" /><small>Imagem ilustrativa · Lata não inclusa</small>
+        </div>
+        <form class="card">
+          <p class="etiqueta">Porta-lata de 473 ml</p>
+          <h2 class="mn-display" id="nome-produto"></h2>
+          <p id="descricao"></p>
+          <div id="paletas"></div>
+          <div class="linha">
+            <label class="campo"
+              >Quantidade<input type="number" name="quantidade" value="1" min="1" max="99" required
+            /></label>
+            <span class="preco"></span>
+          </div>
+          <button class="botao" type="submit">
+            Adicionar ao carrinho <svg><use href="/icons.svg#bag" /></svg>
+          </button>
+          <button class="link" type="button" data-comprar>Comprar agora</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="pedido" class="pedido" aria-labelledby="titulo-pedido">
+      <form class="card">
+        <div class="linha">
+          <h2 class="mn-display" id="titulo-pedido">Finalizar pedido</h2>
+          <button class="link" type="button" id="fechar">Fechar</button>
+        </div>
+        <p id="resumo-item"></p>
+        <label class="campo"
+          >Nome completo<input name="nome" autocomplete="name" required pattern=".*\S.*"
+        /></label>
+        <label class="campo">E-mail<input name="email" type="email" autocomplete="email" required /></label>
+        <label class="campo"
+          >Telefone com DDD<input
+            name="telefone"
+            type="tel"
+            autocomplete="tel-national"
+            required
+            pattern="[0-9 \(\)\+\-]{10,20}"
+            title="DDD e número, ex.: (11) 90000-0000"
+        /></label>
+        <div class="dupla">
+          <label class="campo"
+            >CEP<input
+              name="cep"
+              autocomplete="postal-code"
+              inputmode="numeric"
+              required
+              pattern="[0-9]{5}-?[0-9]{3}"
+              title="8 números, ex.: 00000-000"
+          /></label>
+          <label class="campo"
+            >Estado<select name="estado" autocomplete="address-level1" required>
+              <option value="">Escolha</option>
+            </select></label
+          >
+        </div>
+        <p class="ajuda" id="cep-status" role="status"></p>
+        <label class="campo"
+          >Cidade<input name="cidade" autocomplete="address-level2" required pattern=".*\S.*"
+        /></label>
+        <label class="campo">Bairro<input name="bairro" required pattern=".*\S.*" /></label>
+        <label class="campo"
+          >Rua<input name="rua" autocomplete="address-line1" required pattern=".*\S.*"
+        /></label>
+        <div class="dupla">
+          <label class="campo">Número<input name="numero" required pattern=".*\S.*" /></label>
+          <label class="campo"
+            >Complemento (opcional)<input name="complemento" autocomplete="address-line2"
+          /></label>
+        </div>
+        <fieldset id="fretes" class="fretes" hidden>
+          <legend>Escolha o envio</legend>
+          <div></div>
+        </fieldset>
+        <dl class="resumo" aria-live="polite">
+          <dt>Produtos</dt>
+          <dd id="resumo-subtotal"></dd>
+          <dt>Frete</dt>
+          <dd id="resumo-frete"></dd>
+          <dt>Total</dt>
+          <dd id="resumo-total"></dd>
+        </dl>
+        <div id="previa" role="status" hidden>
+          <p class="erro">O WhatsApp da loja ainda não foi configurado. O pedido ficaria assim:</p>
+          <pre></pre>
+        </div>
+        <button class="botao" type="submit">Finalizar pedido</button>
+      </form>
+    </dialog>
+    <p class="aviso" id="aviso" role="status" hidden></p>
+  </body>
+</html>

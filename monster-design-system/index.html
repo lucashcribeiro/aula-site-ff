@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guia da marca — Monsters 3D</title>
+    <link rel="icon" href="simbolo.svg" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="/marca.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="guia.css" />
+  </head>
+  <body class="guia">
+    <header class="topo">
+      <div class="wrap">
+        <a class="marca" href="/"><img src="monsters-3d.svg" alt="Monsters 3D" /></a>
+        <nav aria-label="Guia">
+          <a href="#marca">Marca</a>
+          <a href="#cores">Cores</a>
+          <a href="#tipos">Tipografia</a>
+          <a href="#componentes">Componentes</a>
+          <a href="#fotos">Imagens</a>
+        </nav>
+        <a class="botao" href="/">Ver loja <svg><use href="/icons.svg#arrow" /></svg></a>
+      </div>
+    </header>
+    <main>
+      <section class="capa">
+        <div class="wrap">
+          <div>
+            <p class="etiqueta">Monsters 3D · Identidade visual</p>
+            <h1 class="mn-display inclinado">Guia da<br /><em>marca.</em></h1>
+          </div>
+          <div class="selo"><img src="simbolo.svg" alt="Símbolo da Monsters 3D" /></div>
+        </div>
+      </section>
+
+      <section class="wrap secao" id="marca">
+        <div class="cab"><h2 class="mn-display riscos">01. Logotipo</h2><p>Olhos em verde-lima, recortes angulares e letras inclinadas. O monstro identifica a loja mesmo quando há espaço apenas para o símbolo.</p></div>
+        <div class="logos">
+          <a download href="monsters-3d.svg"><img src="monsters-3d.svg" alt="" /><span>Principal · SVG ↓</span></a>
+          <a class="escuro" download href="monsters-3d-negativo.svg"><img src="monsters-3d-negativo.svg" alt="" /><span>Negativo · SVG ↓</span></a>
+          <a class="lima" download href="simbolo.svg"><img src="simbolo.svg" alt="" /><span>Símbolo · SVG ↓</span></a>
+        </div>
+        <p class="ajuda">Clique em uma versão para baixar. Preserve a proporção e deixe em volta uma margem de pelo menos metade da altura do símbolo. Abaixo de 136 px de largura, use só o rosto.</p>
+      </section>
+
+      <section class="wrap secao" id="cores">
+        <div class="cab"><h2 class="mn-display riscos">02. Paleta</h2><p>O preto dá peso ao texto e o branco abre espaço para o produto. Reserve o verde para detalhes, indicadores e botões com texto escuro.</p></div>
+        <div class="paleta"><div style="background: #101110; color: #fff">Carvão<span>#101110</span></div><div style="background: #CCFF00; color: #101110">Verde-lima<span>#CCFF00</span></div><div style="background: #F6F6F4; color: #101110">Névoa<span>#F6F6F4</span></div><div style="background: #FFFFFF; color: #101110">Branco<span>#FFFFFF</span></div><div style="background: #555653; color: #fff">Grafite<span>#555653</span></div></div>
+        <p class="ajuda">As cores de filamento pertencem ao catálogo e aparecem no seletor de personalização. Os tons acima são os da identidade da loja.</p>
+      </section>
+
+      <section class="wrap secao" id="tipos">
+        <div class="cab"><h2 class="mn-display riscos">03. Tipografia</h2><p>A marca fala de um jeito direto. Chame a peça de porta-lata, mostre a alça e explique o encaixe antes de falar das opções de cor.</p></div>
+        <div class="amostra">
+          <div><b>Anton</b><small>Títulos · 400 · Caixa alta</small></div>
+          <p class="mn-display">Sua lata, seu estilo.</p>
+        </div>
+        <div class="amostra">
+          <div><b>Manrope</b><small>Texto · 500 / 800</small></div>
+          <p>Escolha as cores do corpo e dos detalhes. <b>A gente imprime sua combinação.</b></p>
+        </div>
+        <div class="amostra">
+          <div><b>Permanent Marker</b><small>Anotações · 400</small></div>
+          <p class="nota">473 ml</p>
+        </div>
+      </section>
+
+      <section class="wrap secao" id="componentes">
+        <div class="cab"><h2 class="mn-display riscos">04. Componentes</h2><a class="link" href="tokens.css" download>Baixar variáveis de estilo em CSS ↓</a></div>
+        <div class="exemplos">
+          <div>
+            <h3>Ações</h3>
+            <a href="/#modelos" class="botao">Ver modelos <svg><use href="/icons.svg#arrow" /></svg></a>
+            <a href="/conheca.html" class="link">Sobre nós</a>
+          </div>
+          <div class="escuro">
+            <h3>Ícones e contraste</h3>
+            <div class="icones" aria-hidden="true"><svg><use href="/icons.svg#layers" /></svg><svg><use href="/icons.svg#can" /></svg><svg><use href="/icons.svg#colors" /></svg><svg><use href="/icons.svg#truck" /></svg></div>
+            <a class="botao lima" href="/conheca.html#cores">Simular cores <svg><use href="/icons.svg#arrow" /></svg></a>
+          </div>
+          <div>
+            <h3>Seleção de cor</h3>
+            <div class="cores"><input type="radio" name="cor" aria-label="Preto" style="--amostra: var(--steel)" checked /><input type="radio" name="cor" aria-label="Verde tóxico" style="--amostra: var(--toxic)" /><input type="radio" name="cor" aria-label="Vermelho brasa" style="--amostra: var(--ember)" /><input type="radio" name="cor" aria-label="Amarelo" style="--amostra: var(--volt)" /><input type="radio" name="cor" aria-label="Azul gelo" style="--amostra: var(--ice)" /><input type="radio" name="cor" aria-label="Osso" style="--amostra: var(--bone)" /></div>
+            <label class="campo">Quantidade<input type="number" min="1" max="99" value="1" /></label>
+          </div>
+        </div>
+        <p class="ajuda">Espaçamento em múltiplos de 4 px. Use cantos de 16 px em fotos e painéis, botões arredondados e ícones de contorno simples.</p>
+      </section>
+
+      <section class="wrap secao" id="fotos">
+        <div class="cab"><h2 class="mn-display riscos">05. Imagens</h2><p>Mostre a lata encaixada com o topo visível. Para explicar o uso, separe a lata do suporte vazio. Nos detalhes, aproxime a câmera das linhas de impressão.</p></div>
+        <div class="galeria"><a href="img/campaign.webp" download><img src="/img/campaign.webp" alt="Porta-lata em campanha, com a lata encaixada" loading="lazy" /></a><a href="img/encaixe.webp" download><img src="/img/encaixe.webp" alt="Porta-lata vazio ao lado da lata" loading="lazy" /></a><a href="img/impressao.webp" download><img src="/img/impressao.webp" alt="Impressora 3D formando o aro" loading="lazy" /></a></div>
+        <p class="ajuda">Imagens de conceito geradas com IA. Clique para baixar em WebP.</p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap linha">
+        <a href="/" class="marca"><img src="monsters-3d-negativo.svg" alt="Monsters 3D" /></a>
+        <a class="botao lima" href="/">Ver a loja <svg><use href="/icons.svg#arrow" /></svg></a>
+      </div>
+    </footer>
+  </body>
+</html>

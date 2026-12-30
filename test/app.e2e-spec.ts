@@ -52,7 +52,11 @@ describe('App (e2e)', () => {
   it('entrega a loja, a área do vendedor e o design system', async () => {
     const http = app.getHttpServer();
     const loja = await request(http).get('/').expect(200);
-    expect(loja.text).toContain('Monster 3D');
+    expect(loja.text).toContain('Monsters 3D');
+    await request(http).get('/design-system/').expect(200);
+    await request(http).get('/design-system/monsters-3d.svg').expect(200);
+    await request(http).get('/img/campaign.webp').expect(200);
+    await request(http).get('/conheca.html').expect(200);
     await request(http).get('/admin.html').expect(200);
     await request(http)
       .get('/design-system/tokens.css')

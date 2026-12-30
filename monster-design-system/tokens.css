@@ -1,70 +1,68 @@
-/* Monster 3D — design tokens (v1.0)
-   Use: <link rel="stylesheet" href="tokens.css"> and then var(--toxic), var(--void) etc. */
-
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
-
+/* Monsters 3D • Identidade visual */
+@font-face {
+  font-family: Anton;
+  src: url('./fonts/anton.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('./fonts/manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Permanent Marker';
+  src: url('./fonts/permanent-marker.woff2') format('woff2');
+  font-display: swap;
+}
 :root {
-  /* Colour */
-  --void: #050505;
-  --carbon: #0E0F10;
-  --graphite: #1A1C1E;
-  --steel: #2B3035;
-  --ash: #8B939B;
-  --bone: #F2F2EC;
-  --white: #FFFFFF;
-  --toxic: #B6FF00;
-  --toxic-hi: #D6FF6B;
-  --toxic-deep: #6FA800;
-  --ember: #FF3D1F;
-  --volt: #FFD60A;
-  --ice: #22D3EE;
-
-  /* Type families */
-  --font-display: "Barlow Condensed", Impact, sans-serif;
-  --font-body: "Barlow", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  /* Spacing */
+  --ink: #101110;
+  --acid: #ccff00;
+  --paper: #f6f6f4;
+  --white: #fff;
+  --line: #dedfda;
+  --muted: #555653;
+  --danger: #b92112;
+  --steel: #252629;
+  --toxic: #c5f704;
+  --ember: #fa3924;
+  --volt: #ffca13;
+  --ice: #54d8ff;
+  --bone: #f5f3e8;
+  --font-display: Anton, Impact, sans-serif;
+  --font-body: Manrope, system-ui, sans-serif;
+  --font-note: 'Permanent Marker', cursive;
+  --radius: 16px;
+  --pill: 999px;
+  --gutter: clamp(20px, 6.5vw, 128px);
+  --layout: min(calc(100% - 2 * var(--gutter)), 1420px);
+  --section: clamp(56px, 6.3vw, 106px);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-6: 24px;
   --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
-
-  /* Radius */
-  --radius-none: 0px;
-  --radius-sm: 2px;
-  --radius-pill: 999px;
-
-  /* Shadow / glow */
-  --glow-toxic: 0 0 24px rgba(182, 255, 0, 0.35);
-  --glow-ember: 0 0 24px rgba(255, 61, 31, 0.35);
-  --depth-1: 0 12px 32px rgba(0, 0, 0, 0.6);
-
-  /* Shape */
-  --slant: skewX(-12deg);
-  --cut: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-
-  /* Motion */
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --dur-fast: 150ms;
-  --dur-panel: 240ms;
-  --dur-reveal: 400ms;
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-panel: 280ms;
+  --shadow: 0 12px 54px #10111022;
 }
-
-/* Display headline helper */
 .mn-display {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 900;
+  font: 400 1em/1.06 var(--font-display);
+  letter-spacing: -0.015em;
   text-transform: uppercase;
-  line-height: 0.9;
 }
-
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 0ms; --dur-panel: 0ms; --dur-reveal: 0ms; }
+  :root {
+    --dur-fast: 0ms;
+    --dur-panel: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
 }

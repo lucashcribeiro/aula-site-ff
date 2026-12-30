@@ -1,148 +1,114 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conheça a Monster 3D — a caneca da sua lata</title>
-  <meta name="description" content="Conheça a caneca porta-lata Monster 3D: impressa em 3D para latas de 473 ml, nas cores que você escolher.">
-  <link rel="stylesheet" href="/design-system/tokens.css">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/conheca.css">
-  <script src="/conheca.js" defer></script>
-</head>
-<body class="conheca">
-  <header class="topo">
-    <a class="marca mn-display" href="/">Monster <span>3D</span></a>
-    <nav aria-label="Principal">
-      <a href="#o-que-e">O que é</a>
-      <a href="#modelos">Modelos</a>
-      <a href="#cores">Cores</a>
-      <a class="conheca-loja" href="/#modelos">Ir para a loja</a>
-    </nav>
-  </header>
-
-  <main id="inicio">
-    <section class="hero conheca-hero">
-      <div>
-        <p class="etiqueta">Conheça a Monster 3D</p>
-        <h1 class="mn-display">A caneca<br>feita para<br><span>a sua lata</span></h1>
-        <p class="chamada">Um porta-lata impresso em 3D. Você encaixa a lata de 473 ml e bebe segurando pela caneca.</p>
-        <div class="conheca-acoes">
-          <a class="botao" href="/#modelos">Quero a minha</a>
-          <a class="conheca-secundario" href="#o-que-e">Ver como funciona</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sobre nós — Monsters 3D</title>
+    <meta
+      name="description"
+      content="A Monsters 3D imprime porta-latas com alça para latas de 473 ml. Conheça a peça, os modelos e as cores."
+    />
+    <link rel="icon" href="/design-system/simbolo.svg" />
+    <link rel="stylesheet" href="/design-system/tokens.css" />
+    <link rel="stylesheet" href="/marca.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/conheca.css" />
+    <script src="/cores.js" defer></script>
+    <script src="/conheca.js" defer></script>
+  </head>
+  <body class="sobre">
+    <header class="topo">
+      <div class="wrap">
+        <a class="marca" href="/"><img src="/design-system/monsters-3d.svg" alt="Monsters 3D" /></a>
+        <nav id="nav" aria-label="Principal">
+          <a href="/">Início</a>
+          <a href="#o-que-e" aria-current="page">Sobre nós</a>
+          <a href="#modelos">Modelos</a>
+          <a href="#cores">Cores</a>
+        </nav>
+        <div class="util">
+          <a class="botao" href="/">Ver loja <svg><use href="/icons.svg#arrow" /></svg></a>
+          <button class="icon menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+            <svg><use href="/icons.svg#menu" /></svg>
+          </button>
         </div>
       </div>
-      <div class="conheca-palco">
-        <div class="conheca-arte conheca-arte-grande" data-desenho="garra" data-corpo="preto" data-detalhe="toxic" aria-hidden="true"></div>
-        <span class="conheca-selo">473 ml</span>
-      </div>
-    </section>
-
-    <div class="faixa" aria-hidden="true">
-      <p class="mn-display">Encaixe <b>/</b> Segure <b>/</b> Aproveite</p>
-    </div>
-
-    <section id="o-que-e" class="secao">
-      <p class="etiqueta">O produto</p>
-      <h2 class="mn-display">O que é uma<br>caneca porta-lata?</h2>
-      <div class="conheca-dupla">
-        <div class="conheca-texto">
-          <p>É uma caneca pensada para receber a lata inteira. Em vez de despejar a bebida, você coloca a lata dentro dela e segura pela própria caneca.</p>
-          <p>Cada peça é feita em impressora 3D, camada por camada, e você escolhe as cores do corpo e dos detalhes.</p>
+    </header>
+    <main>
+      <section class="escuro" id="o-que-e">
+        <div class="wrap split secao">
+          <div>
+            <p class="etiqueta">Sobre a Monsters 3D</p>
+            <h1 class="mn-display inclinado">Da ideia<br />à <em>alça.</em></h1>
+            <p>
+              Na Monsters 3D, a gente queria poder segurar uma lata de Monster pela alça de uma caneca. E queria
+              que a lata continuasse à vista.
+            </p>
+            <p>
+              Foi assim que chegamos ao porta-lata. A peça envolve a embalagem de 473 ml, deixa o topo livre e
+              ganha as cores que você escolhe.
+            </p>
+            <a href="/#como-funciona" class="botao lima">Como funciona <svg><use href="/icons.svg#arrow" /></svg></a>
+          </div>
+          <img src="/img/impressao.webp" alt="Detalhe da impressão de um aro de filamento verde-lima" />
         </div>
-        <ol class="conheca-uso">
-          <li><strong>Encaixe</strong><span>Coloque a lata de 473 ml dentro da caneca.</span></li>
-          <li><strong>Segure</strong><span>Leve a bebida com você segurando pela caneca.</span></li>
-          <li><strong>Troque</strong><span>Acabou? Tire a lata vazia e coloque a próxima.</span></li>
-        </ol>
+      </section>
+      <section class="wrap secao" id="modelos">
+        <p class="etiqueta">O desenho da peça</p>
+        <h2 class="mn-display">Três jeitos de segurar a lata.</h2>
+        <div id="grade">
+          <article>
+            <div class="vitrine"><img src="/img/classica.webp" alt="Porta-lata Clássica" /></div>
+            <h3 class="mn-display">Clássica</h3>
+            <p>Os aros coloridos marcam as duas pontas do suporte. Por dentro da alça, os recortes dão apoio aos dedos.</p>
+          </article>
+          <article>
+            <div class="vitrine"><img src="/img/garra.webp" alt="Porta-lata Garra" /></div>
+            <h3 class="mn-display">Garra</h3>
+            <p>Garras em relevo contornam a lata. Os espaços entre elas mostram parte da estampa, e as escamas seguem até a alça.</p>
+          </article>
+          <article>
+            <div class="vitrine"><img src="/img/tatica.webp" alt="Porta-lata Tática" /></div>
+            <h3 class="mn-display">Tática</h3>
+            <p>O recorte frontal emoldura a lata. As bordas angulosas, os frisos e os parafusos dão à peça um desenho industrial.</p>
+          </article>
+        </div>
+      </section>
+      <section class="oficina" id="cores">
+        <div class="wrap secao split">
+          <div class="produto-arte">
+            <img alt="Simulação de cores" src="/img/classica.webp" /><small
+              >Simulação de cor · O tom do filamento pode variar</small
+            >
+          </div>
+          <form id="form-cores">
+            <p class="etiqueta">Simulador</p>
+            <h2 class="mn-display">Sua combinação.</h2>
+            <label class="campo"
+              >Modelo<select name="modelo">
+                <option value="classica">Clássica</option>
+                <option value="garra">Garra</option>
+                <option value="tatica">Tática</option>
+              </select></label
+            >
+            <div id="paletas"></div>
+            <a id="escolher" href="/modelos.html" class="botao">Usar na loja <svg><use href="/icons.svg#arrow" /></svg></a>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="linha">
+          <a href="/" class="marca"><img src="/design-system/monsters-3d-negativo.svg" alt="Monsters 3D" /></a>
+          <a href="/modelos.html">Ir à loja</a>
+          <a href="/#duvidas">Dúvidas</a>
+          <a href="/design-system/">Guia da marca</a>
+        </div>
+        <div class="legal">
+          © Monsters 3D · Produto independente, sem vínculo com a Monster Energy. A lata não acompanha.
+        </div>
       </div>
-    </section>
-
-    <section class="secao conheca-destaques" aria-label="Destaques">
-      <article>
-        <span class="conheca-numero">473 ml</span>
-        <h3 class="mn-display">No tamanho da lata</h3>
-        <p>Feita para latas de 473 ml.</p>
-      </article>
-      <article>
-        <span class="conheca-numero">3D</span>
-        <h3 class="mn-display">Impressa camada a camada</h3>
-        <p>As linhas da impressão fazem parte do visual da peça.</p>
-      </article>
-      <article>
-        <span class="conheca-numero">2</span>
-        <h3 class="mn-display">Cores para combinar</h3>
-        <p>Uma para o corpo e outra para os detalhes.</p>
-      </article>
-    </section>
-
-    <section id="modelos" class="secao">
-      <p class="etiqueta">Estilos</p>
-      <h2 class="mn-display">Cada uma com<br>a sua atitude</h2>
-      <div class="grade">
-        <article class="card conheca-modelo">
-          <div class="conheca-arte" data-desenho="classica" data-corpo="preto" data-detalhe="toxic" aria-hidden="true"></div>
-          <h3 class="mn-display">Clássica</h3>
-          <p class="descricao">Alça com apoio para os dedos e aros coloridos no topo e na base.</p>
-        </article>
-        <article class="card conheca-modelo">
-          <div class="conheca-arte" data-desenho="garra" data-corpo="preto" data-detalhe="toxic" aria-hidden="true"></div>
-          <h3 class="mn-display">Garra</h3>
-          <p class="descricao">Uma mão de monstro agarrando a sua lata.</p>
-        </article>
-        <article class="card conheca-modelo">
-          <div class="conheca-arte" data-desenho="tatica" data-corpo="ember" data-detalhe="preto" aria-hidden="true"></div>
-          <h3 class="mn-display">Tática</h3>
-          <p class="descricao">Visual robusto, com frisos, parafusos e alça reta.</p>
-        </article>
-      </div>
-      <p class="ajuda conheca-nota">Ilustrações dos modelos. Veja na loja todos os modelos disponíveis.</p>
-    </section>
-
-    <section id="cores" class="secao">
-      <div class="conheca-cores">
-        <div class="conheca-arte conheca-arte-grande" id="previa-cores" data-desenho="classica" data-corpo="preto" data-detalhe="toxic" aria-hidden="true"></div>
-        <form id="form-cores">
-          <p class="etiqueta">Personalize</p>
-          <h2 class="mn-display">Do seu jeito</h2>
-          <p class="conheca-texto">Experimente combinações de cores aqui. Na loja, você escolhe as suas e faz o pedido.</p>
-          <fieldset>
-            <legend>Modelo</legend>
-            <div class="conheca-opcoes" data-opcoes="modelo"></div>
-          </fieldset>
-          <fieldset>
-            <legend>Cor principal</legend>
-            <div class="cores" data-opcoes="corpo"></div>
-          </fieldset>
-          <fieldset>
-            <legend>Cor dos detalhes</legend>
-            <div class="cores" data-opcoes="detalhe"></div>
-          </fieldset>
-          <p class="conheca-combinacao" id="combinacao" role="status"></p>
-        </form>
-      </div>
-    </section>
-
-    <section class="secao">
-      <p class="etiqueta">Onde usar</p>
-      <h2 class="mn-display">Leve para todo canto</h2>
-      <ul class="conheca-lugares">
-        <li><strong>No setup</strong><span>Para deixar a bebida com a cara da sua mesa.</span></li>
-        <li><strong>Com a galera</strong><span>Cada um com a sua combinação de cores.</span></li>
-        <li><strong>De presente</strong><span>Uma peça personalizada para quem você gosta.</span></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="rodape">
-    <div class="rodape-chamada">
-      <div class="rodape-miolo">
-        <h2 class="mn-display">Pronto para<br>montar a sua?</h2>
-        <a class="botao" href="/#modelos">Ir para a loja</a>
-      </div>
-    </div>
-    <p class="rodape-marca mn-display" aria-hidden="true">Monster <span>3D</span></p>
-    <p class="rodape-miolo rodape-legal">Monster 3D · Canecas porta-lata feitas em impressora 3D. Produto independente, sem vínculo com a Monster Energy. A lata não acompanha.</p>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>

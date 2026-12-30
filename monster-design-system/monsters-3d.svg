@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 56" fill="#101110" role="img" aria-label="Monsters 3D"><g transform="translate(7 0) skewX(-8)"><path d="M1 2 17 12 22 9H36L41 12 57 2 54 20 57 27 51 42 45 39 42 49 34 53 29 47 24 53 16 49 13 39 7 42 1 27 4 20Z"/><path fill="#CCFF00" d="M9 21 26 29 22 34 13 31ZM49 21 32 29 36 34 45 31Z"/></g><g transform="translate(78 12) skewX(-11)"><path d="M0 32V0H11L16 14 21 0H32V32H23V14L18 27H14L9 14V32Z"/>
+<path fill-rule="evenodd" transform="translate(35)" d="M0 26V6L6 0H22L27 5V26L21 32H6ZM10 24H17V8H10Z"/>
+<path transform="translate(65)" d="M0 32V0H10L18 15V0H27V32H17L9 17V32Z"/>
+<path id="s" transform="translate(95)" d="M0 32V24H16V20L0 16V6L6 0H26V8H10V11L26 15V26L20 32Z"/>
+<path transform="translate(123)" d="M0 0H26V8H18V32H8V8H0Z"/>
+<path transform="translate(151)" d="M0 32V0H24V8H10V12H22V19H10V24H24V32Z"/>
+<path transform="translate(178)" fill-rule="evenodd" d="M0 32V0H22L27 5V16L22 20 28 32H17L12 21H10V32ZM10 14H17V8H10Z"/>
+<use href="#s" x="114"/><path fill="#CCFF00" d="M239 0H292V32H239Z"/><path fill="#101110" fill-rule="evenodd" d="M244 5H260L263 8V13L260 16 263 18V24L260 27H244V21H256V18H248V14H256V11H244ZM266 5H281L286 10V22L281 27H266ZM273 11V21H279V11Z"/></g></svg>

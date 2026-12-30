@@ -35,52 +35,41 @@ Se faltar algo no design system (uma cor, um tamanho, uma sombra), não invente 
 
 ## UI: o que é "moderno" aqui
 
-O estilo é escuro, esportivo e de alto contraste.
+A referência visual é a pasta `Monsters-3D/` (guia da marca e prévias das telas), no computador de quem cuida da loja. O estilo é claro, esportivo, com branco, carvão e verde-lima.
 
-- **Tipografia como protagonista:** títulos grandes em `.mn-display`, tamanho fluido com `clamp()`, muito contraste de tamanho entre título e texto.
-- **Respiro:** espaçamento só pela escala `--space-*`. Na dúvida, mais espaço.
-- **Forma:** cantos cortados (`--cut`), inclinações (`--slant`), cantos quase retos (`--radius-none`, `--radius-sm`). `--radius-pill` só para bolinhas e etiquetas.
-- **Destaque com economia:** `--toxic` marca a ação principal e um bloco de impacto por vez. `--ember` é erro, `--volt` é aviso, `--ice` é informação.
-- **Movimento curto e com motivo:** `--dur-*` com `--ease`, que já respeitam `prefers-reduced-motion`. Animação não pode atrasar a compra.
-- **Layout:** `grid` e `flex` com `auto-fit` e `gap`; recursos nativos como `<dialog>` antes de bibliotecas.
+- **Tipografia como protagonista:** títulos em `.mn-display` (Anton, caixa alta; `.inclinado` nas chamadas grandes), texto em Manrope, anotações curtas em Permanent Marker (`--font-note`).
+- **Assinatura:** os três riscos verdes (`.etiqueta`, `.riscos`) e o traço de pincel (`.pincel`, no máximo um por tela).
+- **Forma:** cantos de `--radius` (16 px) em fotos e painéis; botões em `--pill`.
+- **Destaque com economia:** `--acid` para detalhes, indicadores e botões com texto escuro. `--danger` é erro.
+- **Movimento curto:** `--dur-*` com `--ease`, que respeitam `prefers-reduced-motion`.
 
-Evite o que deixa a tela com cara de modelo pronto: degradê genérico, efeito de vidro, cartões muito arredondados, emoji no lugar de ícone, sombra fora de `--depth-1` e `--glow-*`.
+## Contraste
 
-## Contraste (medido nos tokens atuais)
+| Uso | Par |
+|---|---|
+| Texto principal | `--ink` sobre `--white` ou `--paper` |
+| Texto secundário | `--muted` sobre `--white` ou `--paper` |
+| Destaque | `--acid` sobre `--ink` |
+| Botão principal | `--white` sobre `--ink` |
+| Botão lima | `--ink` sobre `--acid` |
 
-Texto normal precisa de 4,5:1; texto grande e bordas de controles, 3:1.
-
-| Uso | Par | Contraste |
-|---|---|---|
-| Texto principal | `--bone` sobre `--void` ou `--carbon` | 17 a 18 |
-| Texto secundário | `--ash` sobre `--void`, `--carbon` ou `--graphite` | 5,5 a 6,5 |
-| Destaque | `--toxic` sobre fundos escuros | 14 a 17 |
-| Botão principal | `--void` sobre `--toxic` | 16,8 |
-| Erro | `--ember` sobre fundos escuros | 4,8 a 5,8 |
-
-Não use: texto claro (`--bone`, `--white`) sobre `--toxic`, `--volt` ou `--ice` (perto de 1:1), nem `--ash` como texto sobre `--steel` (4,3). `--steel` sobre fundo escuro dá 1,5: serve para divisórias decorativas, não para a única borda de um campo (use `--ash`).
-
-Se os tokens mudarem, recalcule antes de confiar na tabela.
+Não use texto claro sobre `--acid`, `--volt` ou `--ice`, nem `--acid` como texto sobre fundo claro.
 
 ## Componentes que já existem
 
 | Classe | Para quê |
 |---|---|
-| `.botao` | ação principal (um por área) |
+| `.botao`, `.lima` | ação principal (um por área) |
 | `.link` | ação secundária |
-| `.card`, `.grade` | produtos e formulários |
-| `.campo` | rótulo com campo |
-| `.cores` | escolha de cor |
-| `.pedido` | janela de finalização (`<dialog>`) |
-| `.passos` | etapas numeradas |
-| `.faixa` | faixa inclinada de destaque |
-| `.rodape` | rodapé |
+| `#grade`, `.produto`, `.vitrine` | catálogo |
+| `.campo`, `.cores` | formulários e escolha de cor |
+| `.passos`, `.faixa`, `.split`, `.escuro` | blocos das páginas |
 | `.aviso`, `.erro`, `.ajuda` | retorno para a pessoa |
 
 ## Marca e conteúdo
 
-- Não use o logo nem as três garras da Monster Energy, e mantenha no rodapé o aviso de que a loja não tem vínculo com a marca. São marcas registradas.
-- Desenhos e imagens devem ser próprios ou fotos das peças do vendedor.
+- A marca da loja é a Monsters 3D (arquivos em `monster-design-system/`). Não use o logo da Monster Energy como marca da loja e mantenha no rodapé o aviso de que não há vínculo com ela.
+- As imagens de `public/img/` vieram da pasta `Monsters-3D/`, são geradas por IA e mostram o logo da Monster Energy nas latas e peças. É marca registrada: antes de criar imagens novas com ela, avise o risco a quem pediu.
 
 ## Código
 
@@ -98,8 +87,5 @@ Se os tokens mudarem, recalcule antes de confiar na tabela.
 
 ## Pendências conhecidas
 
-Corrija quando mexer nessas partes, avisando a pessoa:
-
-- Campos de formulário têm só a borda `--steel`.
-- As bolinhas de cor têm 32 px.
-- O fundo da janela de pedido usa `rgb()` escrito direto, em vez de um token.
+- As bolinhas de cor têm 34 px (abaixo dos 44 px de referência).
+- Falta o número do WhatsApp da loja em `public/app.js`.

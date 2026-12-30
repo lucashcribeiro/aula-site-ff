@@ -3,9 +3,7 @@
   const CHAVE = 'monster3d:carrinho';
   const LIMITE = 99; // o mesmo limite aceito pela cotação de frete
 
-  const icone = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 4h2l2.4 11h10.8L21 7H6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>`;
+  const icone = '<svg aria-hidden="true"><use href="/icons.svg#bag"/></svg>';
 
   function el(tag, classe, texto) {
     const no = document.createElement(tag);
@@ -88,7 +86,7 @@
   const abridorTopo = criarAbridor('carrinho-abrir');
   const abridorFlutuante = criarAbridor('carrinho-abrir carrinho-flutuante');
   abridorFlutuante.hidden = true;
-  document.querySelector('.topo nav').append(abridorTopo);
+  document.querySelector('.topo .util').append(abridorTopo);
   document.body.append(abridorFlutuante);
 
   let topoVisivel = true;
@@ -161,19 +159,19 @@
     const { produto } = l;
     const li = el('li', 'carrinho-item');
     li.dataset.chave = chave;
-    pintar(li, 'corpo', l.corpo);
-    pintar(li, 'detalhe', l.detalhe);
-
     const arte = el('div', 'carrinho-arte');
-    arte.setAttribute('aria-hidden', 'true');
-    if (produto.foto) {
-      const img = el('img');
-      img.src = produto.foto;
-      img.alt = '';
-      arte.append(img);
-    } else {
-      arte.innerHTML = desenho(produto.desenho);
+    const img = el('img');
+
+    img.alt = '';
+    arte.append(img);
+    if(!produto.foto){
+      const miniatura = el('canvas');
+      miniatura.width = miniatura.height = 172;
+      miniatura.hidden = true;
+      arte.append(miniatura);
+      img.onload = () => simularCores(produto.desenho,l.corpo,l.detalhe,img,miniatura);
     }
+    img.src = imagemDe(produto);
 
     const info = el('div', 'carrinho-info');
     info.append(

@@ -113,18 +113,18 @@ function montarMensagem() {
   );
   const v = valores();
   return [
-    '*Novo pedido — Monster 3D*',
+    '*Novo pedido — Monsters 3D*',
     '',
     ...(item.itens
       ? [
           '*Produtos:*',
           ...item.itens.map((i) =>
-            `- ${i.quantidade}x Caneca porta-lata ${i.nome} (principal ${i.corpo}, detalhes ${i.detalhe})` +
+            `- ${i.quantidade}x Porta-lata ${i.nome} (principal ${i.corpo}, detalhes ${i.detalhe})` +
             (i.precoCentavos === null ? ' · a combinar' : ` · ${reais.format((i.precoCentavos * i.quantidade) / 100)}`)),
           `*Quantidade total:* ${item.quantidade}`,
         ]
       : [
-          `*Produto:* Caneca porta-lata ${item.nome}`,
+          `*Produto:* Porta-lata ${item.nome}`,
           `*Cores:* principal ${item.corpo}, detalhes ${item.detalhe}`,
           `*Quantidade:* ${item.quantidade}`,
         ]),

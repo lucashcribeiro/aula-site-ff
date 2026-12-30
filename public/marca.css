@@ -1,0 +1,9 @@
+/* Logotipo: arquivos vetoriais de monster-design-system/ */
+.marca {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.marca img {
+  width: clamp(150px, 15vw, 212px);
+  height: auto;
+}
