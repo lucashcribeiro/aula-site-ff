@@ -14,4 +14,5 @@ async function bootstrap() {
   setupStaticFiles(app);
   await app.listen(process.env.PORT ?? 3000);
 }
-await bootstrap();
+// Sem await: a Vercel trava se o carregamento do módulo esperar o listen
+void bootstrap();
