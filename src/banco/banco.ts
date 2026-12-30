@@ -1,11 +1,17 @@
 // Sem decorators nem imports locais: o script criar-usuario também usa este arquivo
 import { mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
-export const pastaDados = () =>
-  process.env.DATA_DIR ?? fileURLToPath(new URL('../../data', import.meta.url));
+// Na Vercel só a pasta temporária aceita gravação, e o que fica nela se perde
+const pastaPadrao = () =>
+  process.env.VERCEL
+    ? join(tmpdir(), 'loja')
+    : fileURLToPath(new URL('../../data', import.meta.url));
+
+export const pastaDados = () => process.env.DATA_DIR ?? pastaPadrao();
 
 export const pastaFotos = () => join(pastaDados(), 'fotos');
 

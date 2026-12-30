@@ -42,3 +42,10 @@ Copie `.env.example` para `.env`, preencha e reinicie o servidor. Comece com `SU
 npm test
 npm run test:e2e
 ```
+
+## Publicação na Vercel
+
+Na Vercel a loja sobe com os três modelos iniciais. O disco de lá não guarda arquivos:
+produtos cadastrados, fotos e usuários não se mantêm, então a área do vendedor só funciona
+no computador. Para funcionar online é preciso um banco hospedado e um armazenamento de fotos.
+
